@@ -1,0 +1,116 @@
+package p1;
+
+import java.util.*;
+import java.io.*;
+import java.sql.*;
+import java.awt.Color;
+import java.awt.Frame;
+
+public class c1 {
+    static final String JDBC_DRIVER = "com.mysql.cj.jdbc.Driver";  
+    /*mysql://localhost:3306/tom 里面的tom是数据库名字*/
+    static final String DB_URL = "jdbc:mysql://localhost:3306/sys?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC";
+    static final String USER = "root";//用户名字
+    static final String PASS = "root";//有户密码
+    public static void main(String[] args) {
+    	Scanner scan = new Scanner(System.in);
+    	Connection conn = null;
+        try{
+        	/*-----------------准备------------------------*/
+            // 注册 JDBC 驱动
+            Class.forName(JDBC_DRIVER);
+            // 打开链接
+            System.out.println("连接数据库...");
+            conn = DriverManager.getConnection(DB_URL,USER,PASS);        
+            int op;
+            while(true) {
+            	System.out.printf("输入选项:");
+            	op=scan.nextInt();
+            	if(op==1) {
+            		/*-------------------增--------------------*/
+            		System.out.printf("输入名字:");
+                    String named1 = scan.next();
+                    String named="'";
+                    named+=named1;
+                    named+="'";
+                    System.out.printf("输入分数:");
+                    int num = scan.nextInt();
+                    //设PreparedStatement对象
+                    //法一(字符读不了 未来改)
+                    String ins = "insert into t1(namess,pos,times)VALUES("
+                    +named+","
+                    +num+","
+                    +"NOW()"
+                    +")";
+                    PreparedStatement stmt = conn.prepareStatement(ins);
+                    stmt.executeUpdate();// 更新
+                    /*法二
+                     * ins = "insert into t1(namess,pos,times)VALUES(?,?,?) ";
+                     stmt.setString(1,"tim");
+                    stmt.setInt(2,num);
+                    stmt.setString(3,"NOW()"); 
+                    stmt.executeUpdate();
+                     */	
+                    stmt.close();// 完成后关闭
+                    System.out.println("ok");
+            	}
+            	else if(op==2) {
+            		/*-------------------删--------------------*/
+                    Statement stmt2 = conn.createStatement();
+                    String sql1 = "delete from t1 where id=1";
+                    stmt2.executeUpdate(sql1);
+                    stmt2.close();
+                    System.out.println("ok");
+            	}
+            	else if(op==3) {
+            		/*-------------------改--------------------*/
+                    String fixed = 
+                    		"UPDATE `t1` set"+" "+
+                    		"namess="+"\"pat\""+
+                    		",pos="+12+
+                    		",times=\"12-12-12\""+" "+
+                    		"WHERE id=2";
+                    PreparedStatement stmt3 = conn.prepareStatement(fixed);
+                    stmt3.executeUpdate();
+                    stmt3.close();
+                    System.out.println("ok");
+            	}
+            	else if(op==4){
+            		/*-------------------查--------------------*/
+                    //展开结果集数据库
+                    Statement stmt1 = conn.createStatement();
+                    String sql = "SELECT id, namess,pos,times FROM t1";//从t1这个表选择读入id namess pos times
+                    ResultSet rs = stmt1.executeQuery(sql);
+                    while(rs.next()){
+                        // 通过字段检索
+                        int id  = rs.getInt("id");
+                        int pos  = rs.getInt("pos");
+                        String name = rs.getString("namess");
+                        String times = rs.getString("times");
+                        // 输出数据
+                        System.out.print("ID: " + id+", name: " + name+", pos: " + pos+", time: " + times+"\n");
+                    }
+                    // 完成后关闭
+                    rs.close();
+                    stmt1.close();
+                    System.out.println("ok");
+            	}
+            	else {
+            		/*-----------------结束-------------------*/
+            		System.out.println("end");
+            		conn.close();
+            		break;
+            	}
+            }
+        }catch(SQLException se){
+            // 处理 JDBC 错误
+            se.printStackTrace();
+        }catch(Exception e){
+            // 处理 Class.forName 错误
+            e.printStackTrace();
+        }finally{
+            // 关闭资源
+        }
+        System.out.println("Goodbye!");
+    }
+}

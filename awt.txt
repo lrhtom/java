@@ -1,0 +1,52 @@
+package p1;
+
+import java.util.*;
+import java.io.*;
+import java.sql.*;
+import java.awt.*;
+import java.awt.List;
+import java.awt.event.*;
+
+public class c2 {
+    public static void main(String[] args) {
+    	/*----窗口-----*/
+    	Frame f1 = new Frame("tom");//新的窗口对象和名字
+    	f1.setBounds(1000,100,400,300);//出生xy大小xy
+    	f1.setLayout(new FlowLayout());//排版方式-lowLayout
+    	
+    	/*----按钮-----*/
+    	Button b1= new Button("start");//新的按钮元素
+    	b1.setBackground(Color.blue);//背景颜色
+    	f1.add(b1);//将按钮b1放到窗口f1里面
+    	
+    	/*------复选框------*/
+    	Panel pn1 =new Panel();
+    	pn1.setLayout(new FlowLayout());
+    	pn1.add(new Checkbox("one",null,true));//打勾的复选框
+    	pn1.add(new Checkbox("tow"));//其他复选框选框
+    	pn1.add(new Checkbox("three"));//其他复选框选框
+    	f1.add(pn1);//将其放到窗口f1里面
+    	
+    	/*------下拉菜单------*/
+    	Choice cc1 = new Choice();
+    	cc1.add("c1");
+    	cc1.add("c2");
+    	cc1.add("c3");
+    	f1.add(cc1);//将其放到窗口f1里面
+    	
+    	/*------单行文本框------*/
+    	TextArea ta = new TextArea();
+    	f1.add(ta);//将其放到窗口f1里面
+    	
+    	/*------列表------*/
+    	List ls=new List();
+    	ls.add("a");
+    	ls.add("b");
+    	ls.add("c");
+    	ls.add("d");
+    	f1.add(ls);//将其放到窗口f1里面
+    	
+    	/*---结尾---*/
+    	f1.setVisible(true);//显不显示
+    }
+}

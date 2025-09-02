@@ -1,0 +1,33 @@
+/*=====================JFrame框架窗体=======================*/
+JFrame f1=new JFrame("tom");//窗体名字
+f1.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);// 设置窗体关闭方式常用的窗体关闭方式有四种，分别为“DO_NOTHING_ON_CLOSE”、“DISPOSE_ON_CLOSE”、“HIDE_ON_CLOSE”、“EXIT_ON_CLOSE”。第一种表示什么也不做就将窗体关闭；第二种表示任何注册监听程序对象后会自动隐藏并释放窗体；第三种表示隐藏窗口的默认窗口关闭；第四种表示退出应用程序默认窗口关闭。
+f1.setSize(500, 350); // 设置窗体大小
+f1.setVisible(true);//设置窗体可视
+f1.setLocationRelativeTo(null);//窗口相对位置
+/*=====================JFrame标签=======================*/
+JLabel jl = new JLabel("http://www.cnblogs.com/adamjwh/");// 创建一个JLabel标签
+jl.setHorizontalAlignment(SwingConstants.CENTER); 
+/*=====================JDialog标签=======================*/
+JDialog j1=new JDialog(f1,"123",true);//在JFrame容器窗口的基础上创建并设置JDialog容器窗口
+j1.setDefaultCloseOperation(JDialog.HIDE_ON_CLOSE);
+j1.setSize(200, 100);
+j1.setVisible(true);
+/*=====================JLabel标签=======================*/、
+JLabel j1 = new JLabel("123");
+j1.setText("内容");//设文本内容
+f1.add(j1);//将j1加到f1
+j1.setForeground(Color.red);//设置字体颜色
+j1.setPreferredSize(new Dimension(200, 100));//设置标签大小
+j1.setLocation(x,y);//设置标签
+j1.setBounds(100,100,100,100);//设置画布里面标签x,y和大小s
+j1.setHorizontalAlignment(JLabel.CENTER);//设置内容居中对齐
+j1.setFont(new Font("宋体", Font.BOLD, 30));//设置字体大小
+j1.setBorder(BorderFactory.createLineBorder(Color.blue));//设置边框
+j1.setCursor(new Cursor(Cursor.HAND_CURSOR));//设置鼠标触碰样式
+//设置背景，需要将透明度关闭
+j1.setBackground(Color.yellow);
+j1.revalidate();//删除自己
+//图片
+URL url = player.class.getResource("1.jpg");//程序player类里面
+Icon icon = new ImageIcon(url); 
+j1.setIcon(icon);

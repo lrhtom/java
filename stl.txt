@@ -1,0 +1,55 @@
+/*==================================vector===================================*/
+		Vector v1=new Vector();//Vector<String> v1=new Vector();也可以,vector里面默认是万能类 类型
+		v1.addElement(123);//添加到尾部
+		v1.insertElementAt("123", 1);//在第1项前面加入
+		v1.setElementAt("123",0);//在第0改成This
+		for(int i=0;i<v1.size();i++) {//遍历
+			System.out.println(Integer.parseInt(v1.elementAt(i).toString()));//输出数字
+			String s=v1.elementAt(i).toString();//需要转字符串如果需要字符串
+			System.out.println(s.charAt(1));
+		}
+		System.out.println(v1);//输出全部
+		v1.removeElement("This");//删除向量序列中的第一个与指定的obj对象相同的元素
+		v1.removeElementAt(1);//删除第1个(从0开始)
+		v1.removeAllElements();//清空
+/*==================================list===================================*/更像deque
+		LinkedList<ad> ls1=new LinkedList<ad>();
+		LinkedList ls=new LinkedList();//里面默认是万能类 类型LinkedList<String> ls=new LinkedList<String>() 这个是string型
+		ls.add("Taobao");//尾插
+		ls.add(0,"123");//第0个前面插入(从0开始)
+		ls.push("Wiki");//头插
+		System.out.println(ls);
+		ls.pop();
+		System.out.println(ls);
+		for(int i=0;i<ls.size();i++) {
+			System.out.println(ls.get(i));
+		}
+		ls.remove(0);//删除第0个(从0开始)
+		System.out.println(ls.size());
+/*==================================HashSet===================================*/
+HashSet<String> st = new HashSet<String>();
+        st.add("Google");
+        st.add("Runoob");
+        st.add("Taobao");
+        st.add("Zhihu");
+        st.add("Runoob");  // 重复的元素不会被添加
+        for (String i : st) {
+            System.out.println(i);
+        }
+        System.out.println(st);
+/*==================================Hashamp===================================*/
+        HashMap<Integer, String> mp1 = new HashMap<Integer, String>();
+        HashMap<String, Integer> mp2 = new HashMap< String,Integer>();
+        // 添加键值对
+        mp1.put(1, "Google");
+        mp1.put(2, "Runoob");
+        mp1.put(3, "Taobao");
+        mp1.put(4, "Zhihu");
+	mp2.put("tom",1);
+        mp2.put("tom",mp2.get("tom")+1);//修改tom的值
+        System.out.println(mp1.get(3));
+        System.out.println(mp2.get("123"));
+        for(Integer i : mp1.keySet()) {
+        	System.out.println("key: " + i + " value: " + mp1.get(i));
+        }
+/*==================================PriorityQueue===================================*/
